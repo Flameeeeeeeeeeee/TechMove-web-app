@@ -21,7 +21,7 @@ namespace TechMoveWebApp.Models
         public DateTime EndDate { get; set; }
 
         [Required]
-        [RegularExpression("^(Draft|Active|Expired)$", ErrorMessage = "Status must be Draft, Active, or Expired.")]
+        [RegularExpression("^(Draft|Active|Expired|On Hold)$", ErrorMessage = "Status must be Draft, Active, Expired, or On Hold.")]
         public string Status { get; set; } = "Draft";
 
         [StringLength(100)]

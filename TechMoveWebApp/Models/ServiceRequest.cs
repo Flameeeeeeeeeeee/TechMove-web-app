@@ -12,11 +12,20 @@ namespace TechMoveWebApp.Models
         public int ContractId { get; set; }
 
         [Required(ErrorMessage = "Please provide a description of the service required.")]
+        [StringLength(1000)]
         public string Description { get; set; }
 
         [Required]
-        [Range(0.01, double.MaxValue, ErrorMessage = "Cost must be greater than zero.")]
-        public decimal Cost { get; set; }
+        [Range(0.01, double.MaxValue, ErrorMessage = "USD amount must be greater than zero.")]
+        public decimal ForeignAmount { get; set; }
+
+        [Required]
+        [Range(0.0001, double.MaxValue)]
+        public decimal ExchangeRate { get; set; }
+
+        [Required]
+        [Range(0.01, double.MaxValue, ErrorMessage = "Local cost must be greater than zero.")]
+        public decimal LocalCost { get; set; }
 
         [StringLength(50)]
         public string Status { get; set; } = "Pending";

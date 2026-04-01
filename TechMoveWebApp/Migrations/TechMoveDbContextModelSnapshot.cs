@@ -326,12 +326,19 @@ namespace TechMoveWebApp.Migrations
                     b.Property<int>("ContractId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Cost")
-                        .HasColumnType("decimal(10, 2)");
-
                     b.Property<string>("Description")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<decimal>("ExchangeRate")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("ForeignAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("LocalCost")
+                        .HasColumnType("decimal(10, 2)");
 
                     b.Property<string>("Status")
                         .IsRequired()

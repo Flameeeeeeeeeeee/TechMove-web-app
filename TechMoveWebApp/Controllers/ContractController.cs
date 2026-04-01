@@ -1,7 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using TechMoveWebApp.Data;
 using TechMoveWebApp.Services;
 
+[Authorize(Roles = "Admin")]
 public class ContractsController : Controller
 {
     private readonly TechMoveDbContext _context;

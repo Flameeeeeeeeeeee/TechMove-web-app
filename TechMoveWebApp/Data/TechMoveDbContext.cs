@@ -23,7 +23,7 @@ namespace TechMoveWebApp.Data
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<ServiceRequest>()
-                .Property(s => s.Cost)
+                .Property(s => s.LocalCost)
                 .HasColumnType("decimal(10, 2)");
 
             modelBuilder.Entity<Contract>()
