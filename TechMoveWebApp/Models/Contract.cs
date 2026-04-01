@@ -13,20 +13,24 @@ namespace TechMoveWebApp.Models
         public int ClientId { get; set; }
 
         [Required]
+        [DataType(DataType.Date)]
         public DateTime StartDate { get; set; }
 
         [Required]
+        [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
 
         [Required]
+        [RegularExpression("^(Draft|Active|Expired)$", ErrorMessage = "Status must be Draft, Active, or Expired.")]
         public string Status { get; set; } = "Draft";
 
-        [Required]
+        [StringLength(100)]
         public string ServiceLevel { get; set; }
 
-        public string SignedAgreementFilePath { get; set; }
-
         public virtual Client Client { get; set; }
+
         public virtual ICollection<ServiceRequest> ServiceRequests { get; set; } = new List<ServiceRequest>();
+
+        public virtual ICollection<ContractFile> ContractFiles { get; set; } = new List<ContractFile>();
     }
 }
