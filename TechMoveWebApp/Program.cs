@@ -1,3 +1,7 @@
+using Microsoft.AspNetCore.Identity;
+using TechMoveWebApp.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace TechMoveWebApp
 {
     public class Program
@@ -5,6 +9,11 @@ namespace TechMoveWebApp
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Configure Identity with Role Management
+            builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<TechMoveDbContext>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -21,7 +30,7 @@ namespace TechMoveWebApp
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();

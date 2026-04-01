@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using TechMoveWebApp.Models;
 
 namespace TechMoveWebApp.Data
 {
-    public class TechMoveDbContext : DbContext
+    // Inherit from IdentityDbContext instead of DbContext
+    public class TechMoveDbContext : IdentityDbContext
     {
         public TechMoveDbContext(DbContextOptions<TechMoveDbContext> options)
             : base(options)
@@ -17,6 +19,7 @@ namespace TechMoveWebApp.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            // This base call is completely mandatory for Identity to work
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.Entity<ServiceRequest>()
