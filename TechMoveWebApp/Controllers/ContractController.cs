@@ -1,12 +1,17 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using TechMoveWebApp.Data;
+using TechMoveWebApp.Services;
 
-namespace TechMoveWebApp.Controllers
+public class ContractsController : Controller
 {
-    public class ContractController : Controller
+    private readonly TechMoveDbContext _context;
+    private readonly ExchangeRateService _exchangeService;
+
+    public ContractsController(TechMoveDbContext context, ExchangeRateService exchangeService)
     {
-        public IActionResult Index()
-        {
-            return View();
-        }
+        _context = context;
+        _exchangeService = exchangeService;
     }
+
+    
 }
