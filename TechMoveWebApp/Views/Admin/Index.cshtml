@@ -2,10 +2,30 @@
     ViewData["Title"] = "Admin Dashboard";
 }
 
-<h1>Admin Dashboard</h1>
+<div class="container mt-4">
+    <h1 class="mb-4">Admin Dashboard</h1>
+    
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Client Management</h5>
+            <p class="card-text text-muted">View your client directory and add new partner companies.</p>
+            <a asp-controller="Admin" asp-action="ManageClients" class="btn btn-primary">Manage Clients</a>
+        </div>
+    </div>
 
-<ul>
-    <li><a asp-controller="Clients" asp-action="Index">Manage Clients</a></li>
-    <li><a asp-controller="Contracts" asp-action="Index">Manage Contracts</a></li>
-    <li><a asp-controller="ServiceRequests" asp-action="Index">Manage Service Requests</a></li>
-</ul>
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Internal Staff</h5>
+            <p class="card-text text-muted">Manage system access for logistics managers.</p>
+            <a asp-controller="Admin" asp-action="CreateManager" class="btn btn-success">Create New Manager</a>
+        </div>
+    </div>
+
+    <div class="card mb-3 shadow-sm">
+        <div class="card-body">
+            <h5 class="card-title">Logistics Operations</h5>
+            <p class="card-text text-muted">Oversee all active, drafted, and expired contracts.</p>
+            <a asp-controller="Contract" asp-action="Index" class="btn btn-secondary">Manage Contracts</a>
+        </div>
+    </div>
+</div>
