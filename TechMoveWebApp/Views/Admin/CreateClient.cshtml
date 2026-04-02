@@ -1,0 +1,51 @@
+﻿@model TechMoveWebApp.DTOs.ClientCreateDTO;
+
+@{
+    ViewData["Title"] = "Create New Client";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 rounded-lg">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0">Create New Client</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="CreateClient" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Company Name</label>
+                            <input asp-for="Name" class="form-control form-control-lg" placeholder="Enter client name" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactDetails" class="form-label fw-bold">Contact Details</label>
+                            <input asp-for="ContactDetails" class="form-control form-control-lg" placeholder="Email or Phone" />
+                            <span asp-validation-for="ContactDetails" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label asp-for="Region" class="form-label fw-bold">Operating Region</label>
+                            <input asp-for="Region" class="form-control form-control-lg" placeholder="e.g., Gauteng, Western Cape" />
+                            <span asp-validation-for="Region" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Save Client</button>
+                            <a asp-action="Dashboard" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
