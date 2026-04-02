@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 using TechMoveWebApp.Data;
 using TechMoveWebApp.DTOs;
 using TechMoveWebApp.Models;
-using Microsoft.EntityFrameworkCore;
 
 namespace TechMoveWebApp.Controllers
 {
@@ -12,10 +13,20 @@ namespace TechMoveWebApp.Controllers
     public class AdminController : Controller
     {
         private readonly TechMoveDbContext _context;
+        private readonly UserManager<IdentityUser> _userManager;
 
-        public AdminController(TechMoveDbContext context)
+        public AdminController(TechMoveDbContext context, UserManager<IdentityUser> userManager)
         {
             _context = context;
+            _userManager = userManager;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ManageStaff()
+        {
+            // Fetch all users assigned to the "Staff" role
+            var staffMembers = await _userManager.GetUsersInRoleAsync("Staff");
+            return View(staffMembers);
         }
 
         [HttpGet]
