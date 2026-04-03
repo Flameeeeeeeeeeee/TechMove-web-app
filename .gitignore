@@ -480,3 +480,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+# Ignore user-uploaded files but keep the wwwroot folder itself
+wwwroot/uploads/*
+
+# Optional: If you want Git to track the empty folder structure, add a tiny empty file named ".keep" inside the uploads folder, and add this line:
+!wwwroot/uploads/.keep

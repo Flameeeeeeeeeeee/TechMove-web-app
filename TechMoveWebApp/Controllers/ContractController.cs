@@ -91,5 +91,24 @@ namespace TechMoveWebApp.Controllers
 
             return RedirectToAction("Index", "Contract");
         }
+        [HttpGet]
+        public IActionResult DownloadContract(string fileName)
+        {
+            if (string.IsNullOrEmpty(fileName))
+            {
+                return NotFound("Filename not provided.");
+            }
+
+            string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+            string filePath = Path.Combine(uploadsFolder, fileName);
+
+            if (!System.IO.File.Exists(filePath))
+            {
+                return NotFound("The requested contract file could not be found on the server.");
+            }
+
+            byte[] fileBytes = System.IO.File.ReadAllBytes(filePath);
+            return File(fileBytes, "application/pdf", fileName);
+        }
     }
 }

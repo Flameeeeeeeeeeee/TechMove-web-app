@@ -46,7 +46,17 @@
                                         <span class="badge bg-secondary">@contract.Status</span>
                                     </td>
                                     <td class="py-3 px-4 align-middle text-center">
-                                        <button class="btn btn-sm btn-outline-info">Details</button>
+                                        <button class="btn btn-sm btn-outline-info me-2">Details</button>
+    
+                                        @if (contract.ContractFiles != null && contract.ContractFiles.Any())
+                                        {
+                                            var file = contract.ContractFiles.FirstOrDefault();
+                                            <a asp-action="DownloadContract" asp-route-fileName="@file.FilePath" class="btn btn-sm btn-outline-primary">Download PDF</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted small">No File</span>
+                                        }
                                     </td>
                                 </tr>
                             }
