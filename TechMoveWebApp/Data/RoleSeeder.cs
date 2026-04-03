@@ -7,7 +7,7 @@ namespace TechMoveWebApp.Data
     {
         public static async Task SeedRolesAsync(RoleManager<IdentityRole> roleManager)
         {
-            string[] roleNames = { "Admin", "Client" };
+            string[] roleNames = { "Admin", "Staff" };
             foreach (var roleName in roleNames)
             {
                 if (!await roleManager.RoleExistsAsync(roleName))

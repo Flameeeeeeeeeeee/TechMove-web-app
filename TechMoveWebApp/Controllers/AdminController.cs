@@ -69,5 +69,41 @@ namespace TechMoveWebApp.Controllers
 
             return RedirectToAction("Index", "Admin");
         }
+        [HttpGet]
+        public IActionResult CreateStaff()
+        {
+            return View(new StaffCreateDTO());
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateStaff(StaffCreateDTO dto)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(dto);
+            }
+
+            
+            var user = new IdentityUser { UserName = dto.Email, Email = dto.Email };
+            var result = await _userManager.CreateAsync(user, dto.Password);
+
+            if (result.Succeeded)
+            {
+                
+                await _userManager.AddToRoleAsync(user, "Staff");
+
+               
+                return RedirectToAction("ManageStaff", "Admin");
+            }
+
+            
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+
+            return View(dto);
+        }
     }
 }
