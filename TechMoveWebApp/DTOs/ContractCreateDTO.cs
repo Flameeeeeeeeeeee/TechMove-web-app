@@ -10,15 +10,15 @@ namespace TechMoveWebApp.DTOs
         [Display(Name = "Client")]
         public int ClientId { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please select a start date.")]
         [DataType(DataType.Date)]
         [Display(Name = "Start Date")]
-        public DateTime StartDate { get; set; }
+        public DateTime? StartDate { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Please select an end date.")]
         [DataType(DataType.Date)]
         [Display(Name = "End Date")]
-        public DateTime EndDate { get; set; }
+        public DateTime? EndDate { get; set; }
 
         [Required]
         [StringLength(100)]

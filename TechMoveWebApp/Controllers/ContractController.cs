@@ -80,7 +80,19 @@ namespace TechMoveWebApp.Controllers
                 return View(dto);
             }
 
-            if (dto.EndDate < dto.StartDate)
+            if (!dto.StartDate.HasValue)
+            {
+                ModelState.AddModelError("StartDate", "Please select a start date.");
+                return View(dto);
+            }
+
+            if (!dto.EndDate.HasValue)
+            {
+                ModelState.AddModelError("EndDate", "Please select an end date.");
+                return View(dto);
+            }
+
+            if (dto.EndDate.Value < dto.StartDate.Value)
             {
                 ModelState.AddModelError("EndDate", "End date cannot be before start date.");
                 return View(dto);
@@ -118,8 +130,8 @@ namespace TechMoveWebApp.Controllers
             var newContract = new Contract
             {
                 ClientId = dto.ClientId,
-                StartDate = dto.StartDate,
-                EndDate = dto.EndDate,
+                StartDate = dto.StartDate.Value,
+                EndDate = dto.EndDate.Value,
                 Status = "Draft",
                 ServiceLevel = dto.ServiceLevel,
                 FileName = dto.SignedAgreementFile.FileName,

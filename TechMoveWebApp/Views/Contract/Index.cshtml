@@ -12,7 +12,7 @@
         <a asp-action="CreateContract" class="btn btn-primary">Draft New Contract</a>
     </div>
 
-    <!-- 🔍 FILTER FORM -->
+    <!--  FILTER FORM -->
     <form method="get" asp-action="Index" class="row g-3 mb-4 p-3 border rounded bg-light">
         
         <div class="col-md-3">
@@ -39,7 +39,7 @@
 
     </form>
 
-    <!-- 📊 CONTRACT TABLE -->
+    <!--  CONTRACT TABLE -->
     <div class="card shadow-sm border-0">
         <div class="card-body p-0">
             <div class="table-responsive">
@@ -113,7 +113,7 @@
                                             <span class="text-muted small me-2">No File</span>
                                         }
 
-                                        <!-- 🔥 Create Service Request (ONLY if Active) -->
+
                                         @if (contract.Status == "Active")
                                         {
                                             <a asp-controller="ServiceRequest"
