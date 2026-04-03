@@ -15,7 +15,7 @@ namespace TechMoveWebApp.Data
         public DbSet<Client> Clients { get; set; }
         public DbSet<Contract> Contracts { get; set; }
         public DbSet<ServiceRequest> ServiceRequests { get; set; }
-        public DbSet<ContractFile> ContractFiles { get; set; }
+       
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

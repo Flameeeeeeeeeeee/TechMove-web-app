@@ -24,13 +24,18 @@ namespace TechMoveWebApp.Models
         [RegularExpression("^(Draft|Active|Expired|On Hold)$", ErrorMessage = "Status must be Draft, Active, Expired, or On Hold.")]
         public string Status { get; set; } = "Draft";
 
+        [Required]
         [StringLength(100)]
-        public string ServiceLevel { get; set; }
+        public string ServiceLevel { get; set; } = string.Empty;
 
-        public virtual Client Client { get; set; }
+        [StringLength(255)]
+        public string? FileName { get; set; }
+
+        [StringLength(500)]
+        public string? FilePath { get; set; }
+
+        public virtual Client? Client { get; set; }
 
         public virtual ICollection<ServiceRequest> ServiceRequests { get; set; } = new List<ServiceRequest>();
-
-        public virtual ICollection<ContractFile> ContractFiles { get; set; } = new List<ContractFile>();
     }
 }

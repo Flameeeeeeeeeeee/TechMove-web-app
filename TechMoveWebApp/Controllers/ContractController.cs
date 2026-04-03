@@ -13,7 +13,7 @@ using TechMoveWebApp.Models;
 
 namespace TechMoveWebApp.Controllers
 {
-    [Authorize(Roles = "Admin, Staff")]
+    [Authorize(Roles = "Admin,Staff")]
     public class ContractController : Controller
     {
         private readonly TechMoveDbContext _context;
@@ -24,10 +24,10 @@ namespace TechMoveWebApp.Controllers
             _context = context;
             _webHostEnvironment = webHostEnvironment;
         }
+
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            // Fetch all contracts, include the linked client data, and sort newest first
             var contracts = await _context.Contracts
                 .Include(c => c.Client)
                 .OrderByDescending(c => c.StartDate)
@@ -39,7 +39,6 @@ namespace TechMoveWebApp.Controllers
         [HttpGet]
         public IActionResult CreateContract()
         {
-            // Updated "Id" to "ClientId" to match your Client.cs model
             ViewBag.ClientList = new SelectList(_context.Clients, "ClientId", "Name");
             return View(new ContractCreateDTO());
         }
@@ -48,12 +47,46 @@ namespace TechMoveWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateContract(ContractCreateDTO dto)
         {
-            
+            ViewBag.ClientList = new SelectList(_context.Clients, "ClientId", "Name", dto.ClientId);
+
             if (!ModelState.IsValid)
             {
-                // Must also update it here so the page doesn't crash if validation fails!
-                ViewBag.ClientList = new SelectList(_context.Clients, "ClientId", "Name", dto.ClientId);
                 return View(dto);
+            }
+
+            if (dto.EndDate < dto.StartDate)
+            {
+                ModelState.AddModelError("EndDate", "End date cannot be before start date.");
+                return View(dto);
+            }
+
+            if (dto.SignedAgreementFile == null || dto.SignedAgreementFile.Length == 0)
+            {
+                ModelState.AddModelError("SignedAgreementFile", "Please upload the signed agreement PDF.");
+                return View(dto);
+            }
+
+            var extension = Path.GetExtension(dto.SignedAgreementFile.FileName).ToLower();
+
+            if (extension != ".pdf")
+            {
+                ModelState.AddModelError("SignedAgreementFile", "Only PDF files are allowed.");
+                return View(dto);
+            }
+
+            string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
+
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            string uniqueFileName = Guid.NewGuid() + "_" + dto.SignedAgreementFile.FileName;
+            string fullFilePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+            using (var fileStream = new FileStream(fullFilePath, FileMode.Create))
+            {
+                await dto.SignedAgreementFile.CopyToAsync(fileStream);
             }
 
             var newContract = new Contract
@@ -61,55 +94,43 @@ namespace TechMoveWebApp.Controllers
                 ClientId = dto.ClientId,
                 StartDate = dto.StartDate,
                 EndDate = dto.EndDate,
-                ServiceLevel = dto.ServiceLevel
+                Status = "Draft",
+                ServiceLevel = dto.ServiceLevel,
+                FileName = dto.SignedAgreementFile.FileName,
+                FilePath = uniqueFileName
             };
-
-            if (dto.SignedAgreementFile != null)
-            {
-                string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-
-                if (!Directory.Exists(uploadsFolder))
-                {
-                    Directory.CreateDirectory(uploadsFolder);
-                }
-
-                string uniqueFileName = Guid.NewGuid().ToString() + "_" + dto.SignedAgreementFile.FileName;
-                string filePath = Path.Combine(uploadsFolder, uniqueFileName);
-
-                using (var fileStream = new FileStream(filePath, FileMode.Create))
-                {
-                    await dto.SignedAgreementFile.CopyToAsync(fileStream);
-                }
-
-                newContract.ContractFiles.Add(new ContractFile
-                {
-                    FilePath = uniqueFileName
-                });
-            }
 
             _context.Contracts.Add(newContract);
             await _context.SaveChangesAsync();
 
-            return RedirectToAction("Index", "Contract");
+            return RedirectToAction(nameof(Index));
         }
+
         [HttpGet]
-        public IActionResult DownloadContract(string fileName)
+        public async Task<IActionResult> DownloadContract(int id)
         {
-            if (string.IsNullOrEmpty(fileName))
+            var contract = await _context.Contracts.FindAsync(id);
+
+            if (contract == null)
             {
-                return NotFound("Filename not provided.");
+                return NotFound("Contract not found.");
+            }
+
+            if (string.IsNullOrEmpty(contract.FilePath) || string.IsNullOrEmpty(contract.FileName))
+            {
+                return NotFound("No contract file is attached.");
             }
 
             string uploadsFolder = Path.Combine(_webHostEnvironment.WebRootPath, "uploads");
-            string filePath = Path.Combine(uploadsFolder, fileName);
+            string fullFilePath = Path.Combine(uploadsFolder, contract.FilePath);
 
-            if (!System.IO.File.Exists(filePath))
+            if (!System.IO.File.Exists(fullFilePath))
             {
                 return NotFound("The requested contract file could not be found on the server.");
             }
 
-            byte[] fileBytes = System.IO.File.ReadAllBytes(filePath);
-            return File(fileBytes, "application/pdf", fileName);
+            byte[] fileBytes = await System.IO.File.ReadAllBytesAsync(fullFilePath);
+            return File(fileBytes, "application/pdf", contract.FileName);
         }
     }
 }

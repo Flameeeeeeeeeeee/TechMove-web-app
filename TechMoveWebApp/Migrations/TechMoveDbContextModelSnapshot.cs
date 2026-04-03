@@ -262,6 +262,14 @@ namespace TechMoveWebApp.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("FileName")
+                        .HasMaxLength(255)
+                        .HasColumnType("nvarchar(255)");
+
+                    b.Property<string>("FilePath")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
                     b.Property<string>("ServiceLevel")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -282,37 +290,6 @@ namespace TechMoveWebApp.Migrations
                         {
                             t.HasCheckConstraint("CK_Contract_Status", "[Status] IN ('Draft', 'Active', 'Expired')");
                         });
-                });
-
-            modelBuilder.Entity("TechMoveWebApp.Models.ContractFile", b =>
-                {
-                    b.Property<int>("FileId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("FileId"));
-
-                    b.Property<int>("ContractId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("FileName")
-                        .IsRequired()
-                        .HasMaxLength(255)
-                        .HasColumnType("nvarchar(255)");
-
-                    b.Property<string>("FilePath")
-                        .IsRequired()
-                        .HasMaxLength(500)
-                        .HasColumnType("nvarchar(500)");
-
-                    b.Property<DateTime>("UploadDate")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("FileId");
-
-                    b.HasIndex("ContractId");
-
-                    b.ToTable("ContractFiles");
                 });
 
             modelBuilder.Entity("TechMoveWebApp.Models.ServiceRequest", b =>
@@ -414,17 +391,6 @@ namespace TechMoveWebApp.Migrations
                     b.Navigation("Client");
                 });
 
-            modelBuilder.Entity("TechMoveWebApp.Models.ContractFile", b =>
-                {
-                    b.HasOne("TechMoveWebApp.Models.Contract", "Contract")
-                        .WithMany("ContractFiles")
-                        .HasForeignKey("ContractId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Contract");
-                });
-
             modelBuilder.Entity("TechMoveWebApp.Models.ServiceRequest", b =>
                 {
                     b.HasOne("TechMoveWebApp.Models.Contract", "Contract")
@@ -443,8 +409,6 @@ namespace TechMoveWebApp.Migrations
 
             modelBuilder.Entity("TechMoveWebApp.Models.Contract", b =>
                 {
-                    b.Navigation("ContractFiles");
-
                     b.Navigation("ServiceRequests");
                 });
 #pragma warning restore 612, 618

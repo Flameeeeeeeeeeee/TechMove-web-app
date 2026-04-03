@@ -12,19 +12,21 @@ namespace TechMoveWebApp.DTOs
 
         [Required]
         [DataType(DataType.Date)]
+        [Display(Name = "Start Date")]
         public DateTime StartDate { get; set; }
 
         [Required]
         [DataType(DataType.Date)]
+        [Display(Name = "End Date")]
         public DateTime EndDate { get; set; }
-       
-       
 
         [Required]
-        public string ServiceLevel { get; set; }
+        [StringLength(100)]
+        [Display(Name = "Service Level")]
+        public string ServiceLevel { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Please upload the signed agreement PDF.")]
         [Display(Name = "Signed Agreement (PDF)")]
-        public IFormFile SignedAgreementFile { get; set; }
+        public IFormFile? SignedAgreementFile { get; set; }
     }
 }
