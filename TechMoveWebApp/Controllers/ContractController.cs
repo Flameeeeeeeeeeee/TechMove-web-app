@@ -26,12 +26,38 @@ namespace TechMoveWebApp.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(DateTime? startDateFrom, DateTime? startDateTo, string? status)
         {
-            var contracts = await _context.Contracts
+            var query = _context.Contracts
                 .Include(c => c.Client)
+                .AsQueryable();
+
+            if (startDateFrom.HasValue)
+            {
+                query = query.Where(c => c.StartDate >= startDateFrom.Value);
+            }
+
+            if (startDateTo.HasValue)
+            {
+                query = query.Where(c => c.StartDate <= startDateTo.Value);
+            }
+
+            if (!string.IsNullOrEmpty(status))
+            {
+                query = query.Where(c => c.Status == status);
+            }
+
+            var contracts = await query
                 .OrderByDescending(c => c.StartDate)
                 .ToListAsync();
+
+            ViewBag.StatusList = new SelectList(
+                new[] { "Draft", "Active", "On Hold", "Expired" },
+                status
+            );
+
+            ViewBag.StartDateFrom = startDateFrom?.ToString("yyyy-MM-dd");
+            ViewBag.StartDateTo = startDateTo?.ToString("yyyy-MM-dd");
 
             return View(contracts);
         }
