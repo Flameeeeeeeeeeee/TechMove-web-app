@@ -17,6 +17,8 @@ namespace TechMoveWebApp.DTOs
         [Required]
         [DataType(DataType.Date)]
         public DateTime EndDate { get; set; }
+        [Required]
+        public string Status { get; set; }
 
         [Required]
         public string ServiceLevel { get; set; }
