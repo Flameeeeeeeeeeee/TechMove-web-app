@@ -1,0 +1,73 @@
+﻿@model TechMoveWebApp.DTOs.ContractCreateDTO
+
+@{
+    ViewData["Title"] = "Draft New Contract";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-lg">
+                <div class="card-header bg-secondary text-white text-center py-3">
+                    <h3 class="mb-0">Draft New Logistics Contract</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="CreateContract" method="post" enctype="multipart/form-data">
+                        
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3 fw-bold"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ClientId" class="form-label fw-bold"></label>
+                            <select asp-for="ClientId" class="form-select form-select-lg" asp-items="ViewBag.ClientList">
+                                <option value="">-- Select a Client --</option>
+                            </select>
+                            <span asp-validation-for="ClientId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6 form-group">
+                                <label asp-for="StartDate" class="form-label fw-bold">Start Date</label>
+                                <input asp-for="StartDate" class="form-control form-control-lg" />
+                                <span asp-validation-for="StartDate" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 form-group">
+                                <label asp-for="EndDate" class="form-label fw-bold">End Date</label>
+                                <input asp-for="EndDate" class="form-control form-control-lg" />
+                                <span asp-validation-for="EndDate" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="ServiceLevel" class="form-label fw-bold">Service Level</label>
+                            <select asp-for="ServiceLevel" class="form-select form-select-lg">
+                                <option value="">-- Select Service Level --</option>
+                                <option value="Standard">Standard Delivery</option>
+                                <option value="Priority">Priority Freight</option>
+                                <option value="Overnight">Overnight Express</option>
+                            </select>
+                            <span asp-validation-for="ServiceLevel" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4 p-3 border rounded bg-light">
+                            <label asp-for="SignedAgreementFile" class="form-label fw-bold text-primary">Upload Signed Agreement (PDF Only)</label>
+                            <input asp-for="SignedAgreementFile" type="file" class="form-control" accept=".pdf" />
+                            <span asp-validation-for="SignedAgreementFile" class="text-danger small"></span>
+                            <small class="form-text text-muted">Please ensure the document is fully signed by both parties before uploading.</small>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-secondary btn-lg">Save Contract & Upload</button>
+                            <a asp-action="Index" class="btn btn-outline-dark">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

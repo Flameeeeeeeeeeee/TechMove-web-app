@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.Threading.Tasks;
 
 namespace TechMoveWebApp.Controllers
 {
@@ -34,7 +35,7 @@ namespace TechMoveWebApp.Controllers
 
             if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
-                ModelState.AddModelError("", "Please enter both email and password.");
+                ModelState.AddModelError(string.Empty, "Please enter both email and password.");
                 return View();
             }
 
@@ -46,7 +47,7 @@ namespace TechMoveWebApp.Controllers
 
             if (!result.Succeeded)
             {
-                ModelState.AddModelError("", "Invalid login attempt.");
+                ModelState.AddModelError(string.Empty, "Invalid login attempt.");
                 return View();
             }
 
@@ -55,7 +56,7 @@ namespace TechMoveWebApp.Controllers
             if (user == null)
             {
                 await _signInManager.SignOutAsync();
-                ModelState.AddModelError("", "User account could not be loaded.");
+                ModelState.AddModelError(string.Empty, "User account could not be loaded.");
                 return View();
             }
 
@@ -69,15 +70,19 @@ namespace TechMoveWebApp.Controllers
                 return RedirectToAction("Index", "Admin");
             }
 
-            if (await _userManager.IsInRoleAsync(user, "Client"))
+            // Route logistics operators to their new dedicated workspace
+            if (await _userManager.IsInRoleAsync(user, "Staff"))
             {
-                return RedirectToAction("Index", "Client");
+                return RedirectToAction("Index", "Staff");
             }
 
             return RedirectToAction("Index", "Home");
         }
 
+       
+        [HttpPost]
         [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
