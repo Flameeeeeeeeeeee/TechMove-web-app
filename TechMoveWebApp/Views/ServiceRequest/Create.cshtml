@@ -1,0 +1,44 @@
+﻿@model TechMoveWebApp.DTOs.ServiceRequestCreateDTO
+
+@{
+    ViewData["Title"] = "Create Service Request";
+}
+
+<div class="container mt-5">
+    <h2>Create Service Request</h2>
+
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="ContractId" class="form-label"></label>
+            <select asp-for="ContractId" asp-items="ViewBag.ContractList" class="form-select">
+                <option value="">-- Select Active Contract --</option>
+            </select>
+            <span asp-validation-for="ContractId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ForeignAmount" class="form-label"></label>
+            <input asp-for="ForeignAmount" class="form-control" />
+            <span asp-validation-for="ForeignAmount" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Create Request</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

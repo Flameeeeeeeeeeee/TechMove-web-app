@@ -1,0 +1,35 @@
+﻿@model TechMoveWebApp.Models.ServiceRequest
+
+@{
+    ViewData["Title"] = "Update Service Request Status";
+}
+
+<div class="container mt-5">
+    <h2>Update Service Request Status</h2>
+
+    <div class="mb-3">
+        <strong>Request ID:</strong> @Model.ServiceRequestId
+    </div>
+    <div class="mb-3">
+        <strong>Client:</strong> @Model.Contract?.Client?.Name
+    </div>
+    <div class="mb-3">
+        <strong>Description:</strong> @Model.Description
+    </div>
+    <div class="mb-3">
+        <strong>Local Cost (ZAR):</strong> @Model.LocalCost
+    </div>
+
+    <form asp-action="EditStatus" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.ServiceRequestId" />
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select name="status" asp-items="ViewBag.StatusList" class="form-select"></select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Status</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

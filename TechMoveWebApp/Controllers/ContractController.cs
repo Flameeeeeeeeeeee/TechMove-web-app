@@ -105,6 +105,44 @@ namespace TechMoveWebApp.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var contract = await _context.Contracts.FindAsync(id);
+
+            if (contract == null)
+                return NotFound();
+
+            ViewBag.StatusList = new SelectList(
+                new[] { "Draft", "Active", "On Hold", "Expired" },
+                contract.Status
+            );
+
+            return View(contract);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, string status)
+        {
+            var contract = await _context.Contracts.FindAsync(id);
+
+            if (contract == null)
+                return NotFound();
+
+            var validStatuses = new[] { "Draft", "Active", "On Hold", "Expired" };
+
+            if (!validStatuses.Contains(status))
+            {
+                ViewBag.StatusList = new SelectList(validStatuses, contract.Status);
+                ModelState.AddModelError("status", "Invalid status.");
+                return View(contract);
+            }
+
+            contract.Status = status;
+            await _context.SaveChangesAsync();
+
+            return RedirectToAction(nameof(Index));
+        }
 
         [HttpGet]
         public async Task<IActionResult> DownloadContract(int id)
