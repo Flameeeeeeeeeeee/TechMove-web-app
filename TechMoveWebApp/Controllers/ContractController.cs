@@ -48,6 +48,7 @@ namespace TechMoveWebApp.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateContract(ContractCreateDTO dto)
         {
+            
             if (!ModelState.IsValid)
             {
                 // Must also update it here so the page doesn't crash if validation fails!
