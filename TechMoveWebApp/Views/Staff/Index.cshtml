@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Staff Operations Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">Operator Dashboard</h1>
+        <span class="badge bg-primary text-white p-2">Active Shift</span>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-5">
+                    <h3 class="card-title text-secondary mb-3">Master Contracts</h3>
+                    <p class="card-text text-muted mb-4">Draft new logistics agreements and upload signed client PDFs to the secure server.</p>
+                    <a asp-controller="Contract" asp-action="Index" class="btn btn-secondary btn-lg w-100">Manage Contracts</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body text-center p-5">
+                    <h3 class="card-title text-success mb-3">Service Requests</h3>
+                    <p class="card-text text-muted mb-4">Dispatch individual jobs linked to active contracts and calculate live ZAR exchange rates.</p>
+                    <a asp-controller="ServiceRequest" asp-action="Index" class="btn btn-success btn-lg w-100">Manage Service Requests</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

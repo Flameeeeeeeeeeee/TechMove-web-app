@@ -2,13 +2,14 @@
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using TechMoveWebApp.Data;
 using TechMoveWebApp.DTOs;
 using TechMoveWebApp.Models;
-using System.Linq;
 
 namespace TechMoveWebApp.Controllers
 {
@@ -23,12 +24,23 @@ namespace TechMoveWebApp.Controllers
             _context = context;
             _webHostEnvironment = webHostEnvironment;
         }
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            // Fetch all contracts, include the linked client data, and sort newest first
+            var contracts = await _context.Contracts
+                .Include(c => c.Client)
+                .OrderByDescending(c => c.StartDate)
+                .ToListAsync();
+
+            return View(contracts);
+        }
 
         [HttpGet]
         public IActionResult CreateContract()
         {
-            // Fetch clients to populate the dropdown menu
-            ViewBag.ClientList = new SelectList(_context.Clients, "Id", "Name");
+            // Updated "Id" to "ClientId" to match your Client.cs model
+            ViewBag.ClientList = new SelectList(_context.Clients, "ClientId", "Name");
             return View(new ContractCreateDTO());
         }
 
@@ -38,18 +50,17 @@ namespace TechMoveWebApp.Controllers
         {
             if (!ModelState.IsValid)
             {
-                ViewBag.ClientList = new SelectList(_context.Clients, "Id", "Name", dto.ClientId);
+                // Must also update it here so the page doesn't crash if validation fails!
+                ViewBag.ClientList = new SelectList(_context.Clients, "ClientId", "Name", dto.ClientId);
                 return View(dto);
             }
 
-            // Initialize the new contract using the properties from DTO
             var newContract = new Contract
             {
                 ClientId = dto.ClientId,
                 StartDate = dto.StartDate,
                 EndDate = dto.EndDate,
                 ServiceLevel = dto.ServiceLevel
-                // Notice we omit Status here because your model defaults it to "Draft"
             };
 
             if (dto.SignedAgreementFile != null)
@@ -69,10 +80,8 @@ namespace TechMoveWebApp.Controllers
                     await dto.SignedAgreementFile.CopyToAsync(fileStream);
                 }
 
-                
                 newContract.ContractFiles.Add(new ContractFile
                 {
-                    
                     FilePath = uniqueFileName
                 });
             }
@@ -83,4 +92,4 @@ namespace TechMoveWebApp.Controllers
             return RedirectToAction("Index", "Contract");
         }
     }
-    }
+}
