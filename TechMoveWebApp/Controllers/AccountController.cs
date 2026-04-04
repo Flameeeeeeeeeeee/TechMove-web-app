@@ -79,10 +79,8 @@ namespace TechMoveWebApp.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-       
-        [HttpPost]
+        [HttpGet]
         [Authorize]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await _signInManager.SignOutAsync();
