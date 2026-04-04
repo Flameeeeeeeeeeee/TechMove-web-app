@@ -288,7 +288,7 @@ namespace TechMoveWebApp.Migrations
 
                     b.ToTable("Contracts", t =>
                         {
-                            t.HasCheckConstraint("CK_Contract_Status", "[Status] IN ('Draft', 'Active', 'Expired')");
+                            t.HasCheckConstraint("CK_Contract_Status", "[Status] IN ('Draft', 'Active', 'Expired', 'On Hold')");
                         });
                 });
 

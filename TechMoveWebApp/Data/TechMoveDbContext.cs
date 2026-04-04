@@ -27,7 +27,7 @@ namespace TechMoveWebApp.Data
                 .HasColumnType("decimal(10, 2)");
 
             modelBuilder.Entity<Contract>()
-                .ToTable(t => t.HasCheckConstraint("CK_Contract_Status", "[Status] IN ('Draft', 'Active', 'Expired')"));
+                .ToTable(t => t.HasCheckConstraint("CK_Contract_Status", "[Status] IN ('Draft', 'Active', 'Expired', 'On Hold')"));
         }
     }
 }
