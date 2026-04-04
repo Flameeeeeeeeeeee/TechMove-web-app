@@ -4,32 +4,61 @@
     ViewData["Title"] = "Update Service Request Status";
 }
 
-<div class="container mt-5">
-    <h2>Update Service Request Status</h2>
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            
+            <div class="bg-success" style="height: 6px;"></div>
 
-    <div class="mb-3">
-        <strong>Request ID:</strong> @Model.ServiceRequestId
-    </div>
-    <div class="mb-3">
-        <strong>Client:</strong> @Model.Contract?.Client?.Name
-    </div>
-    <div class="mb-3">
-        <strong>Description:</strong> @Model.Description
-    </div>
-    <div class="mb-3">
-        <strong>Local Cost (ZAR):</strong> @Model.LocalCost
-    </div>
+            <div class="card-body p-5">
+                
+                <div class="text-center mb-4">
+                    <div class="display-4 mb-3 text-success">&#x1F504;</div>
+                    <h2 class="fw-bold mb-1">Update Job Status</h2>
+                    <p class="text-muted">Modify the current progression of this logistics request.</p>
+                </div>
 
-    <form asp-action="EditStatus" method="post">
-        @Html.AntiForgeryToken()
-        <input type="hidden" name="id" value="@Model.ServiceRequestId" />
+                <div class="p-4 rounded-4 mb-4 border border-secondary shadow-sm" style="background-color: rgba(0,0,0,0.25);">
+                    <h5 class="text-success fw-bold mb-3 border-bottom border-secondary pb-2">Request Details</h5>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Request ID</span>
+                            <span class="fw-bold text-white fs-5">#@Model.ServiceRequestId</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Client Partner</span>
+                            <span class="fw-bold text-white fs-5">@Model.Contract?.Client?.Name</span>
+                        </div>
+                        <div class="col-12 mt-3">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Service Description</span>
+                            <span class="text-white fs-6">@Model.Description</span>
+                        </div>
+                        <div class="col-12 mt-4 pt-3 border-top border-secondary">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Total Local Cost</span>
+                            <span class="fw-bold text-success display-6">R @Model.LocalCost</span>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="mb-3">
-            <label class="form-label">Status</label>
-            <select name="status" asp-items="ViewBag.StatusList" class="form-select"></select>
+                <form asp-action="EditStatus" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.ServiceRequestId" />
+
+                    <div class="form-floating mb-5">
+                        <select name="status" asp-items="ViewBag.StatusList" class="form-select border-secondary shadow-sm bg-dark text-white fw-bold" id="statusSelect"></select>
+                        <label for="statusSelect" class="text-muted">Current Job Status</label>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                            Save Status
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
         </div>
-
-        <button type="submit" class="btn btn-primary">Save Status</button>
-        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-    </form>
+    </div>
 </div>
