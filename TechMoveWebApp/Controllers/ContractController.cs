@@ -181,6 +181,32 @@ namespace TechMoveWebApp.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteContract(int id)
+        {
+            // Include the ServiceRequests so the controller can see them
+            var contract = await _context.Contracts
+                .Include(c => c.ServiceRequests)
+                .FirstOrDefaultAsync(c => c.ContractId == id);
+
+            if (contract == null)
+            {
+                return NotFound();
+            }
+
+            if (contract.ServiceRequests.Any())
+            {
+                TempData["ErrorMessage"] = "Security Alert: Cannot delete this contract because it has existing service requests tied to it.";
+                return RedirectToAction("Index");
+            }
+
+            _context.Contracts.Remove(contract);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Contract successfully deleted.";
+            return RedirectToAction("Index");
+        }
 
         [HttpGet]
         public async Task<IActionResult> DownloadContract(int id)

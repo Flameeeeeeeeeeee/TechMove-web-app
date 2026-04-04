@@ -146,7 +146,28 @@ namespace TechMoveWebApp.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var serviceRequest = await _context.ServiceRequests.FindAsync(id);
+            if (serviceRequest == null)
+            {
+                return NotFound();
+            }
 
+            if (serviceRequest.Status != "Pending")
+            {
+                TempData["ErrorMessage"] = "Security Alert: You can only delete Service Requests that are still Pending. Active or Completed jobs must be retained for financial auditing.";
+                return RedirectToAction("Index");
+            }
+
+            _context.ServiceRequests.Remove(serviceRequest);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Service request successfully deleted.";
+            return RedirectToAction("Index");
+        }
         private async Task LoadContractDropdown(int? selectedContractId = null)
         {
             var activeContracts = await _context.Contracts
