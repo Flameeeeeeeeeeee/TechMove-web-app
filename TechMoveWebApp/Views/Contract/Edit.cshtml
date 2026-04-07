@@ -1,17 +1,64 @@
 ﻿@model TechMoveWebApp.Models.Contract
 
-<h2>Update Contract Status</h2>
+@{
+    ViewData["Title"] = "Update Contract Status";
+}
 
-<form asp-action="Edit" method="post">
-    @Html.AntiForgeryToken()
+<div class="row justify-content-center mt-5 mb-5">
+    <div class="col-12 col-md-8 col-lg-6">
+        <div class="card shadow-lg border-0 rounded-4 overflow-hidden">
+            
+            <div class="bg-primary" style="height: 6px;"></div>
 
-    <input type="hidden" name="id" value="@Model.ContractId" />
+            <div class="card-body p-5">
+                
+                <div class="text-center mb-4">
+                    <div class="display-4 mb-3 text-primary">&#x1F4DD;</div>
+                    <h2 class="fw-bold mb-1">Update Contract Status</h2>
+                    <p class="text-muted">Modify the lifecycle phase of this master agreement.</p>
+                </div>
 
-    <div class="mb-3">
-        <label class="form-label">Status</label>
-        <select name="status" asp-items="ViewBag.StatusList" class="form-select"></select>
+                <div class="p-4 rounded-4 mb-4 border border-secondary shadow-sm" style="background-color: rgba(0,0,0,0.25);">
+                    <h5 class="text-primary fw-bold mb-3 border-bottom border-secondary pb-2">Agreement Details</h5>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Contract ID</span>
+                            <span class="fw-bold text-white fs-5">#@Model.ContractId</span>
+                        </div>
+                        <div class="col-sm-6">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Client Partner</span>
+                            <span class="fw-bold text-white fs-5">@Model.Client?.Name</span>
+                        </div>
+                        <div class="col-sm-6 mt-4">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Valid Window</span>
+                            <span class="text-white fs-6">@Model.StartDate.ToShortDateString() &rarr; @Model.EndDate.ToShortDateString()</span>
+                        </div>
+                        <div class="col-sm-6 mt-4">
+                            <span class="text-white-50 small text-uppercase fw-bold d-block mb-1">Service Level</span>
+                            <span class="fw-bold text-white fs-6">@Model.ServiceLevel</span>
+                        </div>
+                    </div>
+                </div>
+
+                <form asp-action="Edit" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.ContractId" />
+
+                    <div class="form-floating mb-5">
+                        <select name="status" asp-items="ViewBag.StatusList" class="form-select border-secondary shadow-sm bg-dark text-white fw-bold" id="statusSelect"></select>
+                        <label for="statusSelect" class="text-muted">Current Contract Status</label>
+                    </div>
+
+                    <div class="d-flex gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                            Save Status
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg w-100 rounded-pill fw-bold shadow-sm">
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-
-    <button type="submit" class="btn btn-primary">Save</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-</form>
+</div>
