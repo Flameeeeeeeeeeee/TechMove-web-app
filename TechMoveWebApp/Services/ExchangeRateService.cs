@@ -21,6 +21,7 @@ namespace TechMoveWebApp.Services
             try
             {
                 var url = $"https://v6.exchangerate-api.com/v6/{_apiKey}/pair/{baseCurrency}/{targetCurrency}";
+                // i declare that i used chatgpts openai fo assistance
                 var response = await _httpClient.GetFromJsonAsync<ExchangeRateResponse>(url);
 
                 return response?.ConversionRate ?? 1.0m;
