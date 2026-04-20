@@ -1,1 +1,100 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/rdDHzyzs)
+# TechMoveWebApp
+
+TechMoveWebApp is an ASP.NET Core MVC web application developed for a university project.  
+The system simulates a logistics business environment where internal staff manage clients, contracts, and service requests.
+
+The application includes authentication, role-based access, file uploads, business workflow rules, currency conversion through an external API, unit testing, and automated GitHub Actions testing.
+
+---
+
+# Features
+
+## Authentication & Roles
+- ASP.NET Core Identity login system
+- Role-based access control
+- Admin users
+- Staff users
+
+## Client Management
+- Create and manage client records
+- Store client contact details and region
+
+## Contract Management
+- Staff can create contracts linked to clients
+- Contracts begin with **Draft** status
+- Contract statuses:
+  - Draft
+  - Active
+  - On Hold
+  - Expired
+- Upload signed agreement PDFs
+- Download uploaded agreements
+- Unique file naming using GUID to prevent overwrites
+
+## Service Request Workflow
+- Staff create service requests linked to active contracts
+- Requests blocked for invalid contracts
+- Request statuses:
+  - Pending
+  - In Progress
+  - Completed
+
+## Currency API Integration
+- External exchange rate API consumed using `HttpClient`
+- Converts USD amounts to ZAR automatically
+- Stores:
+  - Foreign Amount
+  - Exchange Rate
+  - Local Cost
+
+## Search / Filter (LINQ)
+Admins and staff can filter contracts using LINQ by:
+- Date range
+- Status
+
+## Testing
+Separate xUnit test project includes:
+
+- Currency calculation tests
+- File validation tests
+- Edge case tests
+
+## Unit Test Results
+
+![Unit Tests Passing](images/unit-tests.png)
+
+## GitHub Actions CI
+Automated workflow:
+- Restore packages
+- Build solution
+- Run unit tests on push
+
+---
+
+# Technologies Used
+
+- ASP.NET Core MVC
+- C#
+- Entity Framework Core
+- SQL Server
+- ASP.NET Core Identity
+- Bootstrap 5
+- xUnit
+- GitHub Actions
+
+---
+
+# Project Structure
+
+```text
+TechMoveWebApp/
+│── Controllers/
+│── Models/
+│── Views/
+│── DTOs/
+│── Services/
+│── Data/
+│── wwwroot/
+
+TechMoveWebApp.Tests/
+
