@@ -3,7 +3,7 @@
 TechMoveWebApp is an ASP.NET Core MVC web application developed for a university project.  
 The system simulates a logistics business environment where internal staff manage clients, contracts, and service requests.
 
-The application includes authentication, role-based access, file uploads, business workflow rules, currency conversion through an external API, unit testing, and automated GitHub Actions testing.
+The application includes authentication, role-based access, file uploads, business workflow rules, currency conversion through an consumption of an external API, unit testing, and automated GitHub Actions testing.
 
 ---
 
@@ -14,6 +14,7 @@ The application includes authentication, role-based access, file uploads, busine
 - Role-based access control
 - Admin users
 - Staff users
+- Client accounts
 
 ## Client Management
 - Create and manage client records
@@ -88,13 +89,22 @@ Automated workflow:
 
 ```text
 TechMoveWebApp/
+│── bin/
 │── Controllers/
-│── Models/
-│── Views/
-│── DTOs/
-│── Services/
 │── Data/
+│── DTOs/
+│── Migrations/
+│── Models/
+│── obj/
+│── Properties/
+│── Services/
+│── Views/
 │── wwwroot/
+│── appsettings.Development.json
+│── appsettings.json
+│── Program.cs
+│── TechMoveWebApp.csproj
+│── TechMoveWebApp.csproj.user
 
 TechMoveWebApp.Tests/
 
